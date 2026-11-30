@@ -64,7 +64,7 @@ html.light [class*="dark:bg-slate-950"],
 html.light [class*="dark:bg-[rgb(2,6,23)]"] { background-color: var(--surface) !important; }
 html.dark [class*="dark:bg-slate-900"] { background-color: var(--surface); }
 html.dark [class*="dark:bg-slate-950"] { background-color: var(--background); }
-html.light [class*="text-gray-900"], html.light [class*="dark:text-white"] { color: #172033 !important; }
+html.light [class~="text-gray-900"], html.light [class~="dark:text-white"] { color: #172033 !important; }
 html.light [class*="text-gray-700"], html.light [class*="text-gray-600"],
 html.light [class*="text-gray-500"], html.light [class*="dark:text-gray-300"],
 html.light [class*="dark:text-gray-400"] { color: #596579 !important; }
