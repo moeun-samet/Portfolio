@@ -77,9 +77,17 @@
   "certificates": {
     "title": "វិញ្ញាបនបត្រ",
     "subtitle": "វិញ្ញាបនបត្រ និងសមិទ្ធផលដែលខ្ញុំទទួលបាន",
+    "internship": {
+      "title": "វិញ្ញាបនបត្របញ្ចប់កម្មសិក្សា Backend Developer",
+      "issuerDescription": "ចេញដោយក្រុមហ៊ុន iOne Co., Ltd. បន្ទាប់ពីបញ្ចប់កម្មសិក្សាជា Backend Developer។",
+      "recipient": "ប្រគល់ជូន Moeun Sameth",
+      "completed": "១ កក្កដា ដល់ ៣០ កញ្ញា ២០២៦",
+      "imageAlt": "វិញ្ញាបនបត្របញ្ចប់កម្មសិក្សា iOne របស់ Moeun Sameth",
+      "openImage": "បើករូបវិញ្ញាបនបត្រកម្មសិក្សា iOne ទំហំដើម"
+    },
     "ccna": {
       "title": "CCNA: Introduction to Networks",
-      "issuer": "ផ្តល់ដោយសាកលវិទ្យាល័យភ្នំពេញ តាមរយៈកម្មវិធី Cisco Networking Academy។",
+      "issuerDescription": "ផ្តល់ដោយសាកលវិទ្យាល័យភ្នំពេញ តាមរយៈកម្មវិធី Cisco Networking Academy។",
       "recipient": "ប្រគល់ជូន Samet Moeun",
       "completed": "បញ្ចប់នៅថ្ងៃទី ១១ ខែសីហា ឆ្នាំ ២០២៥",
       "imageAlt": "វិញ្ញាបនបត្រ CCNA: Introduction to Networks ប្រគល់ជូន Samet Moeun",

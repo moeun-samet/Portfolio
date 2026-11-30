@@ -77,9 +77,17 @@
   "certificates": {
     "title": "Certificates",
     "subtitle": "Credentials and certificates I've earned",
+    "internship": {
+      "title": "Backend Developer Internship Completion Certificate",
+      "issuerDescription": "Issued by iOne Co., Ltd. for completing an internship as a Backend Developer.",
+      "recipient": "Awarded to Moeun Sameth",
+      "completed": "1 July – 30 September 2026",
+      "imageAlt": "iOne internship completion certificate for Moeun Sameth",
+      "openImage": "Open the full-size iOne internship certificate image"
+    },
     "ccna": {
       "title": "CCNA: Introduction to Networks",
-      "issuer": "Offered by Royal University of Phnom Penh through the Cisco Networking Academy program.",
+      "issuerDescription": "Offered by Royal University of Phnom Penh through the Cisco Networking Academy program.",
       "recipient": "Awarded to Samet Moeun",
       "completed": "Completed 11 August 2025",
       "imageAlt": "CCNA: Introduction to Networks certificate awarded to Samet Moeun",
