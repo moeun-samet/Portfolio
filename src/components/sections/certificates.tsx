@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Award, ArrowLeft, CalendarDays } from 'lucide-react';
 import Image from 'next/image';
@@ -10,6 +11,8 @@ import { useTranslation } from '@/hooks/use-translation';
 
 export function Certificates({ limit, showBackLink = false }: { limit?: number; showBackLink?: boolean }) {
   const { t } = useTranslation();
+  const [selectedImage, setSelectedImage] = useState<{ src: string; alt: string } | null>(null);
+  const imageDialogRef = useRef<HTMLDialogElement>(null);
   const certificates = [
     {
       id: 'internship',
@@ -52,6 +55,13 @@ export function Certificates({ limit, showBackLink = false }: { limit?: number; 
       issuer: 'Ministry of Education, Youth and Sport',
     },
   ];
+
+  useEffect(() => {
+    if (selectedImage && !imageDialogRef.current?.open) {
+      imageDialogRef.current?.showModal();
+    }
+  }, [selectedImage]);
+
   const displayedCertificates = limit ? certificates.slice(0, limit) : certificates;
   const hasMoreCertificates = displayedCertificates.length < certificates.length;
 
@@ -89,10 +99,14 @@ export function Certificates({ limit, showBackLink = false }: { limit?: number; 
               <Card className="group flex h-full flex-col overflow-hidden p-0 transition-all duration-300 hover:border-blue-500/40 hover:shadow-xl hover:shadow-blue-500/10">
                 <div className="h-1 w-full bg-gradient-to-r from-blue-500 via-cyan-400 to-indigo-500" />
                 <div className="relative aspect-[4/3] bg-white p-2">
-                  <a
-                    href={certificate.image}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setSelectedImage({
+                        src: certificate.image,
+                        alt: t(`certificates.${certificate.id}.imageAlt`),
+                      })
+                    }
                     aria-label={t(`certificates.${certificate.id}.openImage`)}
                     className="absolute inset-2 block"
                   >
@@ -103,7 +117,7 @@ export function Certificates({ limit, showBackLink = false }: { limit?: number; 
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                       className="rounded-md object-contain transition-transform duration-300 group-hover:scale-[1.02]"
                     />
-                  </a>
+                  </button>
                 </div>
                 <div className="flex flex-1 flex-col p-5">
                   <div className="min-w-0">
@@ -141,6 +155,36 @@ export function Certificates({ limit, showBackLink = false }: { limit?: number; 
           </div>
         )}
       </div>
+      <dialog
+        ref={imageDialogRef}
+        onClose={() => setSelectedImage(null)}
+        aria-label={t('certificates.imagePreview')}
+        className="fixed m-auto h-[92dvh] max-h-none w-[96vw] max-w-6xl border-0 bg-transparent p-0 text-white backdrop:bg-black/90"
+      >
+        {selectedImage && (
+          <div className="flex h-full flex-col">
+            <div className="shrink-0 pb-3">
+              <button
+                type="button"
+                onClick={() => imageDialogRef.current?.close()}
+                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-white/10 px-4 text-sm font-medium text-white backdrop-blur transition-colors hover:bg-white/20"
+              >
+                <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+                {t('certificates.backFromImage')}
+              </button>
+            </div>
+            <div className="relative min-h-0 flex-1">
+              <Image
+                fill
+                src={selectedImage.src}
+                alt={selectedImage.alt}
+                sizes="96vw"
+                className="object-contain"
+              />
+            </div>
+          </div>
+        )}
+      </dialog>
     </section>
   );
 }
