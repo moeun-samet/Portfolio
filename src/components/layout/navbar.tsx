@@ -27,6 +27,7 @@ export function Navbar() {
     { id: 'about', label: t('navbar.about') },
     { id: 'skills', label: t('navbar.skills') },
     { id: 'experience', label: t('navbar.experience') },
+    { id: 'certificates', label: t('navbar.certificates') },
     { id: 'projects', label: t('navbar.projects') },
     { id: 'services', label: t('navbar.services') },
     { id: 'contact', label: t('navbar.contact') },
