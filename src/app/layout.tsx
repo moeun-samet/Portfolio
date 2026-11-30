@@ -12,6 +12,10 @@ export const metadata: Metadata = {
   description: "Portfolio of Moeun Samet, a Full Stack Developer specializing in building modern web applications with React, Next.js, and other cutting-edge technologies.",
   keywords: ["Full Stack Developer", "Web Developer", "React", "Next.js", "Portfolio", "Moeun Samet"],
   authors: [{ name: "Moeun Samet" }],
+  icons: {
+    icon: "/favicon.svg",
+    apple: "/apple-touch-icon.png",
+  },
   openGraph: {
     title: "Moeun Samet - Full Stack Developer",
     description: "Portfolio of Moeun Samet, a Full Stack Developer specializing in building modern web applications.",
