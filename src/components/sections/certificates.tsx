@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion';
 import { Award, CalendarDays, GraduationCap } from 'lucide-react';
+import Image from 'next/image';
 import { AnimatedTitle } from '@/components/animations/animated-title';
 import { Card } from '@/components/ui/card';
 import { useTranslation } from '@/hooks/use-translation';
@@ -31,6 +32,24 @@ export function Certificates() {
         >
           <Card className="overflow-hidden p-0 transition-all duration-300 hover:border-blue-500/40 hover:shadow-xl hover:shadow-blue-500/10">
             <div className="h-1 w-full bg-gradient-to-r from-blue-500 via-cyan-400 to-indigo-500" />
+            <div className="bg-white p-3 sm:p-5">
+              <a
+                href="/images/certificates/ccna-introduction-to-networks.jpeg"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={t('certificates.ccna.openImage')}
+                className="block"
+              >
+                <Image
+                  src="/images/certificates/ccna-introduction-to-networks.jpeg"
+                  alt={t('certificates.ccna.imageAlt')}
+                  width={1290}
+                  height={841}
+                  sizes="(max-width: 768px) 100vw, 768px"
+                  className="h-auto w-full rounded-md object-contain"
+                />
+              </a>
+            </div>
             <div className="flex flex-col gap-6 p-6 sm:flex-row sm:p-8">
               <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-blue-500/10 text-blue-500">
                 <Award className="h-8 w-8" aria-hidden="true" />

@@ -81,7 +81,9 @@
       "title": "CCNA: Introduction to Networks",
       "issuer": "ផ្តល់ដោយសាកលវិទ្យាល័យភ្នំពេញ តាមរយៈកម្មវិធី Cisco Networking Academy។",
       "recipient": "ប្រគល់ជូន Samet Moeun",
-      "completed": "បញ្ចប់នៅថ្ងៃទី ១១ ខែសីហា ឆ្នាំ ២០២៥"
+      "completed": "បញ្ចប់នៅថ្ងៃទី ១១ ខែសីហា ឆ្នាំ ២០២៥",
+      "imageAlt": "វិញ្ញាបនបត្រ CCNA: Introduction to Networks ប្រគល់ជូន Samet Moeun",
+      "openImage": "បើករូបវិញ្ញាបនបត្រ CCNA ទំហំដើម"
     }
   },
   "education": {
