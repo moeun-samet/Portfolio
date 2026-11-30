@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { Home, User, Code2, Briefcase, Layers, MessageSquare } from 'lucide-react';
+import { Home, User, Code2, Briefcase, Layers, MessageSquare, Award } from 'lucide-react';
 import { useTranslation } from '@/hooks/use-translation';
 import { cn } from '@/lib/utils';
 
@@ -16,6 +16,7 @@ export function MobileBottomNav() {
     { id: 'about', label: t('navbar.about'), icon: User },
     { id: 'skills', label: t('navbar.skills'), icon: Code2 },
     { id: 'projects', label: t('navbar.projects'), icon: Briefcase },
+    { id: 'certificates', label: t('navbar.certificates'), icon: Award },
     { id: 'services', label: t('navbar.services'), icon: Layers },
     { id: 'contact', label: t('navbar.contact'), icon: MessageSquare },
   ];
