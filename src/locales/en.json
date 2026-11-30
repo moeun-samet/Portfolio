@@ -77,8 +77,12 @@
   "certificates": {
     "title": "Certificates",
     "subtitle": "Credentials and certificates I've earned",
-    "emptyTitle": "Certificates coming soon",
-    "emptyDescription": "This space is ready for certificates and credentials to be added."
+    "ccna": {
+      "title": "CCNA: Introduction to Networks",
+      "issuer": "Offered by Royal University of Phnom Penh through the Cisco Networking Academy program.",
+      "recipient": "Awarded to Samet Moeun",
+      "completed": "Completed 11 August 2025"
+    }
   },
   "education": {
     "title": "Education",
