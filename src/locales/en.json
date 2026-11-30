@@ -4,6 +4,7 @@
     "about": "About",
     "skills": "Skills",
     "experience": "Experience",
+    "certificates": "Certificates",
     "projects": "Projects",
     "services": "Services",
     "contact": "Contact"
@@ -72,6 +73,12 @@
         "description": "Collaborated on various group projects at RUPP, enhancing teamwork and technical skills."
       }
     ]
+  },
+  "certificates": {
+    "title": "Certificates",
+    "subtitle": "Credentials and certificates I've earned",
+    "emptyTitle": "Certificates coming soon",
+    "emptyDescription": "This space is ready for certificates and credentials to be added."
   },
   "education": {
     "title": "Education",
