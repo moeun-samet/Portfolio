@@ -1,10 +1,5 @@
-'use client';
-
-import { useState, useEffect } from 'react';
-import { CustomCursor } from '@/components/animations/cursor';
 import { AnimatedBackground } from '@/components/animations/animated-background';
-import { LoadingScreen } from '@/components/animations/loading-screen';
-import { SmoothScroll, ScrollProgress } from '@/components/animations/smooth-scroll';
+import { ScrollProgress } from '@/components/animations/smooth-scroll';
 import { Navbar } from '@/components/layout/navbar';
 import { MobileBottomNav } from '@/components/layout/bottom-nav';
 import { Footer } from '@/components/layout/footer';
@@ -18,57 +13,23 @@ import { Services } from '@/components/sections/services';
 import { Contact } from '@/components/sections/contact';
 
 export default function Home() {
-  const [isLoading, setIsLoading] = useState(true);
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  if (!mounted) {
-    return null;
-  }
-
   return (
     <>
-      {/* Loading Screen */}
-      {isLoading && <LoadingScreen onComplete={() => setIsLoading(false)} />}
-
-      {/* Main Content */}
-      <div className={`transition-opacity duration-500 ${isLoading ? 'opacity-0' : 'opacity-100'}`}>
-        {/* Animated Background */}
-        <AnimatedBackground />
-
-        {/* Custom Cursor */}
-        <CustomCursor />
-
-        {/* Smooth Scroll */}
-        <SmoothScroll>
-          {/* Scroll Progress Indicator */}
-          <ScrollProgress />
-
-          {/* Top Navbar */}
-          <Navbar />
-
-          {/* Main Content */}
-          <main className="pb-16 md:pb-0">
-            <Hero />
-            <About />
-            <Skills />
-            <Experience />
-            <Certificates />
-            <Projects />
-            <Services />
-            <Contact />
-          </main>
-
-          {/* Footer */}
-          <Footer />
-
-          {/* Mobile Bottom App Navigation */}
-          <MobileBottomNav />
-        </SmoothScroll>
-      </div>
+      <AnimatedBackground />
+      <ScrollProgress />
+      <Navbar />
+      <main className="pb-16 md:pb-0">
+        <Hero />
+        <About />
+        <Skills />
+        <Experience />
+        <Certificates limit={6} />
+        <Projects />
+        <Services />
+        <Contact />
+      </main>
+      <Footer />
+      <MobileBottomNav />
     </>
   );
 }

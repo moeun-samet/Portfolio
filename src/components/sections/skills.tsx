@@ -1,7 +1,7 @@
 'use client';
 
-import { useState, useRef, MouseEvent } from 'react';
-import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
+import { useState } from 'react';
+import { motion } from 'framer-motion';
 import {
   MonitorSmartphone, ServerCog, Database, Smartphone,
   TerminalSquare, Wrench, Code2, Globe, Palette, Layers,
@@ -78,29 +78,8 @@ interface SkillCategory {
   skills: SkillItem[];
 }
 
-// Individual skill card with tilt, glow, and hover effects
+// Individual skill card with lightweight hover effects
 function SkillCard({ name, index, gradient }: { name: string; index: number; gradient: string }) {
-  const cardRef = useRef<HTMLDivElement>(null);
-  const [isHovered, setIsHovered] = useState(false);
-
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
-  const rotateX = useSpring(useTransform(mouseY, [-0.5, 0.5], [8, -8]), { stiffness: 300, damping: 25 });
-  const rotateY = useSpring(useTransform(mouseX, [-0.5, 0.5], [-8, 8]), { stiffness: 300, damping: 25 });
-
-  function handleMouseMove(e: MouseEvent<HTMLDivElement>) {
-    if (!cardRef.current) return;
-    const rect = cardRef.current.getBoundingClientRect();
-    mouseX.set((e.clientX - rect.left) / rect.width - 0.5);
-    mouseY.set((e.clientY - rect.top) / rect.height - 0.5);
-  }
-
-  function handleMouseLeave() {
-    mouseX.set(0);
-    mouseY.set(0);
-    setIsHovered(false);
-  }
-
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -108,14 +87,7 @@ function SkillCard({ name, index, gradient }: { name: string; index: number; gra
       viewport={{ once: true }}
       transition={{ delay: index * 0.05, duration: 0.4 }}
     >
-      <motion.div
-        ref={cardRef}
-        className="relative group"
-        style={{ rotateX, rotateY, transformStyle: 'preserve-3d' }}
-        onMouseMove={handleMouseMove}
-        onMouseEnter={() => setIsHovered(true)}
-        onMouseLeave={handleMouseLeave}
-      >
+      <div className="relative group">
         {/* Gradient border glow on hover */}
         <div className={`absolute -inset-[1px] rounded-2xl bg-gradient-to-r ${gradient} opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-[3px]`} />
         <div className={`absolute -inset-[1px] rounded-2xl bg-gradient-to-r ${gradient} opacity-0 group-hover:opacity-50 transition-opacity duration-500`} />
@@ -135,16 +107,16 @@ function SkillCard({ name, index, gradient }: { name: string; index: number; gra
           </span>
 
           {/* Animated background on hover */}
-          <motion.div
+          <div
             className={`absolute inset-0 rounded-2xl bg-gradient-to-r ${gradient} opacity-0 group-hover:opacity-[0.04] transition-opacity duration-500`}
           />
         </div>
 
         {/* Soft floating shadow */}
-        <motion.div
+        <div
           className={`absolute -bottom-2 left-4 right-4 h-4 rounded-full bg-gradient-to-r ${gradient} blur-lg opacity-0 group-hover:opacity-20 transition-opacity duration-500`}
         />
-      </motion.div>
+      </div>
     </motion.div>
   );
 }

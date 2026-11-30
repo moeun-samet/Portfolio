@@ -77,6 +77,7 @@
   "certificates": {
     "title": "Certificates",
     "subtitle": "Credentials and certificates I've earned",
+    "viewAll": "View all certificates",
     "internship": {
       "title": "Backend Developer Internship Completion Certificate",
       "issuerDescription": "Issued by iOne Co., Ltd. for completing an internship as a Backend Developer.",

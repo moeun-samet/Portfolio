@@ -3,11 +3,12 @@
 import { motion } from 'framer-motion';
 import { Award, CalendarDays } from 'lucide-react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { AnimatedTitle } from '@/components/animations/animated-title';
 import { Card } from '@/components/ui/card';
 import { useTranslation } from '@/hooks/use-translation';
 
-export function Certificates() {
+export function Certificates({ limit }: { limit?: number }) {
   const { t } = useTranslation();
   const certificates = [
     {
@@ -51,6 +52,8 @@ export function Certificates() {
       issuer: 'Ministry of Education, Youth and Sport',
     },
   ];
+  const displayedCertificates = limit ? certificates.slice(0, limit) : certificates;
+  const hasMoreCertificates = displayedCertificates.length < certificates.length;
 
   return (
     <section id="certificates" className="relative py-20">
@@ -66,7 +69,7 @@ export function Certificates() {
         </header>
 
         <div className="mx-auto grid max-w-6xl grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {certificates.map((certificate, index) => (
+          {displayedCertificates.map((certificate, index) => (
             <motion.div
               key={certificate.id}
               initial={{ opacity: 0, y: 20 }}
@@ -118,6 +121,16 @@ export function Certificates() {
             </motion.div>
           ))}
         </div>
+        {limit && hasMoreCertificates && (
+          <div className="mt-8 text-center">
+            <Link
+              href="/certificates"
+              className="inline-flex items-center gap-2 rounded-full border border-blue-500/30 px-5 py-2.5 text-sm font-semibold text-blue-600 transition-colors hover:bg-blue-500/10 dark:text-blue-300"
+            >
+              {t('certificates.viewAll')} ({certificates.length})
+            </Link>
+          </div>
+        )}
       </div>
     </section>
   );

@@ -1,7 +1,6 @@
 'use client';
 
-import { useRef } from 'react';
-import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { Mail, Code2, Database, Globe, Layers, Monitor, ServerCog } from 'lucide-react';
 import Image from 'next/image';
 import { useTranslation } from '@/hooks/use-translation';
@@ -45,32 +44,6 @@ const floatingIcons = [
 
 export function Hero() {
   const { t } = useTranslation();
-  const containerRef = useRef<HTMLDivElement>(null);
-
-  // Mouse parallax
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
-  const springX = useSpring(mouseX, { stiffness: 50, damping: 20 });
-  const springY = useSpring(mouseY, { stiffness: 50, damping: 20 });
-
-  // Parallax transforms for different depths
-  const imageX = useTransform(springX, [-0.5, 0.5], [-15, 15]);
-  const imageY = useTransform(springY, [-0.5, 0.5], [-15, 15]);
-  const iconX = useTransform(springX, [-0.5, 0.5], [-25, 25]);
-  const iconY = useTransform(springY, [-0.5, 0.5], [-25, 25]);
-
-  function handleMouseMove(e: React.MouseEvent) {
-    if (!containerRef.current) return;
-    if (typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches) return;
-    const rect = containerRef.current.getBoundingClientRect();
-    mouseX.set((e.clientX - rect.left) / rect.width - 0.5);
-    mouseY.set((e.clientY - rect.top) / rect.height - 0.5);
-  }
-
-  function handleMouseLeave() {
-    mouseX.set(0);
-    mouseY.set(0);
-  }
 
   const stats = [
     { value: 3, label: t('hero.stats.experience') },
@@ -89,9 +62,6 @@ export function Hero() {
   return (
     <section
       id="home"
-      ref={containerRef}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
       className="min-h-screen flex items-center justify-center relative overflow-hidden pt-20 sm:pt-24 pb-8 sm:pb-12"
     >
       {/* Background ambient glow */}
@@ -147,20 +117,11 @@ export function Hero() {
                             <motion.span
                               key={currentIdx}
                               initial={{ opacity: 0, y: 18, filter: 'blur(4px)' }}
-                              animate={{ 
-                                opacity: 1, 
-                                y: [0, -6, 0],
-                                filter: 'blur(0px)'
-                              }}
+                              animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
                               transition={{
-                                opacity: { duration: 0.5, delay: 0.2 + currentIdx * 0.05, ease: 'easeOut' },
-                                filter: { duration: 0.5, delay: 0.2 + currentIdx * 0.05, ease: 'easeOut' },
-                                y: {
-                                  repeat: Infinity,
-                                  duration: 3.2,
-                                  ease: [0.45, 0.05, 0.55, 0.95],
-                                  delay: 0.6 + currentIdx * 0.12,
-                                }
+                                duration: 0.5,
+                                delay: 0.2 + currentIdx * 0.05,
+                                ease: 'easeOut',
                               }}
                               whileHover={{
                                 y: -10,
@@ -247,30 +208,22 @@ export function Hero() {
             className="relative flex justify-center order-1 lg:order-2 my-2 lg:my-0"
           >
             <div className="relative w-56 h-56 sm:w-72 sm:h-72 md:w-[360px] md:h-[360px] lg:w-[420px] lg:h-[420px]">
-              {/* Animated glow ring */}
-              <motion.div
+              <div
                 className="absolute inset-0 rounded-full"
                 style={{
                   background: 'conic-gradient(from 0deg, rgb(0,140,255), rgb(0,210,255), rgb(0,255,255), rgb(0,210,255), rgb(0,140,255))',
                   padding: '3px',
                 }}
-                animate={{ rotate: 360 }}
-                transition={{ duration: 8, repeat: Infinity, ease: 'linear' }}
               >
                 <div className="w-full h-full rounded-full bg-white dark:bg-[rgb(2,6,23)]" />
-              </motion.div>
+              </div>
 
-              {/* Outer glow pulse */}
-              <motion.div
+              <div
                 className="absolute -inset-4 rounded-full bg-gradient-to-r from-blue-500/20 to-cyan-500/20 blur-2xl"
-                animate={{ scale: [1, 1.08, 1], opacity: [0.3, 0.6, 0.3] }}
-                transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
               />
 
-              {/* Image container with parallax */}
-              <motion.div
+              <div
                 className="absolute inset-[4px] rounded-full overflow-hidden border-2 border-white/10"
-                style={{ x: imageX, y: imageY }}
               >
                 <Image
                   src="/images/hero/profile.jpg"
@@ -283,13 +236,9 @@ export function Hero() {
                 />
                 {/* Glass overlay on image */}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent" />
-              </motion.div>
+              </div>
 
-              {/* Floating tech icons with parallax */}
-              <motion.div
-                className="absolute inset-0"
-                style={{ x: iconX, y: iconY }}
-              >
+              <div className="absolute inset-0">
                 {floatingIcons.map((item, i) => {
                   const radius = 52; // percentage from center
                   const angleRad = (item.angle * Math.PI) / 180;
@@ -302,37 +251,32 @@ export function Hero() {
                       className="absolute w-10 h-10 rounded-xl bg-white/10 dark:bg-slate-800/80 backdrop-blur-md border border-white/20 dark:border-white/10 flex items-center justify-center shadow-lg"
                       style={{ left: `${x}%`, top: `${y}%`, transform: 'translate(-50%, -50%)' }}
                       initial={{ opacity: 0, scale: 0 }}
-                      animate={{ opacity: 1, scale: 1, y: [0, -6, 0] }}
+                      animate={{ opacity: 1, scale: 1 }}
                       transition={{
                         opacity: { delay: 1 + item.delay * 0.3 },
                         scale: { delay: 1 + item.delay * 0.3, type: 'spring' },
-                        y: { delay: 1.5 + item.delay * 0.3, duration: 3, repeat: Infinity, ease: 'easeInOut' },
                       }}
                     >
                       <item.icon className="w-4 h-4 text-blue-400" />
                     </motion.div>
                   );
                 })}
-              </motion.div>
+              </div>
 
               {/* Floating badges */}
-              <motion.div
+              <div
                 className="absolute -top-2 -right-2 md:top-2 md:right-0 glass rounded-2xl px-4 py-3 shadow-lg border border-white/10"
-                animate={{ y: [0, -8, 0] }}
-                transition={{ duration: 3.5, repeat: Infinity, ease: 'easeInOut' }}
               >
                 <div className="text-2xl font-bold gradient-text">4</div>
                 <div className="text-[10px] text-gray-600 dark:text-gray-400">Years Exp</div>
-              </motion.div>
+              </div>
 
-              <motion.div
+              <div
                 className="absolute -bottom-2 -left-2 md:bottom-4 md:left-0 glass rounded-2xl px-4 py-3 shadow-lg border border-white/10"
-                animate={{ y: [0, 8, 0] }}
-                transition={{ duration: 3.5, repeat: Infinity, ease: 'easeInOut', delay: 1.5 }}
               >
                 <div className="text-2xl font-bold gradient-text">5+</div>
                 <div className="text-[10px] text-gray-600 dark:text-gray-400">Projects</div>
-              </motion.div>
+              </div>
             </div>
           </motion.div>
         </div>
@@ -370,19 +314,11 @@ export function Hero() {
       </div>
 
       {/* Scroll indicator */}
-      <motion.div
-        className="absolute bottom-8 left-1/2 -translate-x-1/2"
-        animate={{ y: [0, 10, 0] }}
-        transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
-      >
+      <div className="absolute bottom-8 left-1/2 -translate-x-1/2">
         <div className="w-6 h-10 rounded-full border-2 border-blue-500/50 flex justify-center pt-2">
-          <motion.div
-            className="w-1 h-2 bg-blue-500 rounded-full"
-            animate={{ y: [0, 12, 0] }}
-            transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
-          />
+          <div className="w-1 h-2 bg-blue-500 rounded-full" />
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 }

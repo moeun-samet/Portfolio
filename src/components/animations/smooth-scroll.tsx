@@ -1,44 +1,6 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
-import Lenis from 'lenis';
 import { motion, useScroll, useTransform } from 'framer-motion';
-
-export function SmoothScroll({ children }: { children: React.ReactNode }) {
-  const lenisRef = useRef<Lenis | null>(null);
-  const rafRef = useRef<number>(0);
-
-  useEffect(() => {
-    // Only initialize virtual smooth scroll on non-touch devices for maximum 120Hz/60Hz mobile smoothness
-    const isTouch = typeof window !== 'undefined' && ('ontouchstart' in window || navigator.maxTouchPoints > 0);
-    if (isTouch) {
-      return; // Use native high-performance mobile scrolling
-    }
-
-    lenisRef.current = new Lenis({
-      duration: 0.85,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      orientation: 'vertical',
-      gestureOrientation: 'vertical',
-      smoothWheel: true,
-      wheelMultiplier: 1.1,
-      touchMultiplier: 0,
-    });
-
-    function raf(time: number) {
-      lenisRef.current?.raf(time);
-      rafRef.current = requestAnimationFrame(raf);
-    }
-    rafRef.current = requestAnimationFrame(raf);
-
-    return () => {
-      cancelAnimationFrame(rafRef.current);
-      lenisRef.current?.destroy();
-    };
-  }, []);
-
-  return <>{children}</>;
-}
 
 // Scroll progress indicator component
 export function ScrollProgress() {

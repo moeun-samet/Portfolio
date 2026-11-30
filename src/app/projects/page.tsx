@@ -1,10 +1,10 @@
 'use client';
 
-import { useState, useRef, MouseEvent } from 'react';
-import { motion, useMotionValue, useSpring, useTransform, AnimatePresence } from 'framer-motion';
+import { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import {
   ArrowLeft, ExternalLink, Eye, Monitor, Moon,
-  Star, Clock, Users, Zap, Search, SlidersHorizontal, Grid3X3, LayoutList
+  Star, Clock, Users, Zap, Search, Grid3X3, LayoutList
 } from 'lucide-react';
 
 // Github icon (removed from lucide-react in newer versions)
@@ -39,26 +39,7 @@ const difficultyColors = {
 };
 
 function ProjectCard({ project, index }: { project: Project; index: number }) {
-  const cardRef = useRef<HTMLDivElement>(null);
   const [isHovered, setIsHovered] = useState(false);
-
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
-  const rotateX = useSpring(useTransform(mouseY, [-0.5, 0.5], [7, -7]), { stiffness: 200, damping: 20 });
-  const rotateY = useSpring(useTransform(mouseX, [-0.5, 0.5], [-7, 7]), { stiffness: 200, damping: 20 });
-
-  function handleMouseMove(e: MouseEvent<HTMLDivElement>) {
-    if (!cardRef.current) return;
-    const rect = cardRef.current.getBoundingClientRect();
-    mouseX.set((e.clientX - rect.left) / rect.width - 0.5);
-    mouseY.set((e.clientY - rect.top) / rect.height - 0.5);
-  }
-
-  function handleMouseLeave() {
-    mouseX.set(0);
-    mouseY.set(0);
-    setIsHovered(false);
-  }
 
   const status = statusColors[project.status];
 
@@ -70,13 +51,10 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
       exit={{ opacity: 0, scale: 0.9 }}
       transition={{ duration: 0.5, delay: index * 0.08 }}
     >
-      <motion.div
-        ref={cardRef}
+      <div
         className="relative group cursor-pointer h-full"
-        style={{ rotateX, rotateY, transformStyle: 'preserve-3d' }}
-        onMouseMove={handleMouseMove}
         onMouseEnter={() => setIsHovered(true)}
-        onMouseLeave={handleMouseLeave}
+        onMouseLeave={() => setIsHovered(false)}
       >
         {/* Glow border */}
         <div className={`absolute -inset-[1px] rounded-3xl bg-gradient-to-r ${project.gradient} opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-sm`} />
@@ -276,7 +254,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
             className={`absolute -bottom-3 left-6 right-6 h-6 rounded-full bg-gradient-to-r ${project.gradient} blur-xl opacity-0 group-hover:opacity-25 transition-opacity duration-500`}
           />
         </div>
-      </motion.div>
+      </div>
     </motion.div>
   );
 }

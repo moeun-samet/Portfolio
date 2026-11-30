@@ -1,18 +1,4 @@
-'use client';
-
-import { useEffect, useState } from 'react';
-
 export function AnimatedBackground() {
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  if (!mounted) {
-    return <div className="fixed inset-0 -z-10 overflow-hidden bg-[#090909]" />;
-  }
-
   return (
     <div className="fixed inset-0 -z-10 overflow-hidden bg-[#090909]">
       {/* Subtle neutral ambient lighting; keep the base monochrome and low-cost. */}
