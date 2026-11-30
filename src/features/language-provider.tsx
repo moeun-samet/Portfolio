@@ -1,7 +1,7 @@
 'use client';
 
-import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
-import { Language, getInitialLanguage, getStoredLanguage, setStoredLanguage } from '@/lib/i18n';
+import { createContext, useContext, useSyncExternalStore, type ReactNode } from 'react';
+import { Language, getInitialLanguage, setStoredLanguage } from '@/lib/i18n';
 
 interface LanguageContextType {
   language: Language;
@@ -10,28 +10,29 @@ interface LanguageContextType {
 }
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
+const languageChangeEvent = 'portfolio-language-change';
+
+function subscribeToLanguage(onChange: () => void) {
+  window.addEventListener(languageChangeEvent, onChange);
+  window.addEventListener('storage', onChange);
+
+  return () => {
+    window.removeEventListener(languageChangeEvent, onChange);
+    window.removeEventListener('storage', onChange);
+  };
+}
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [language, setLanguageState] = useState<Language>('en');
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-    setLanguageState(getInitialLanguage());
-  }, []);
+  const language = useSyncExternalStore<Language>(subscribeToLanguage, getInitialLanguage, () => 'en');
 
   const setLanguage = (lang: Language) => {
-    setLanguageState(lang);
     setStoredLanguage(lang);
+    window.dispatchEvent(new Event(languageChangeEvent));
   };
 
   const toggleLanguage = () => {
     setLanguage(language === 'en' ? 'kh' : 'en');
   };
-
-  if (!mounted) {
-    return <>{children}</>;
-  }
 
   return (
     <LanguageContext.Provider value={{ language, setLanguage, toggleLanguage }}>
