@@ -1,14 +1,14 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { Award, CalendarDays } from 'lucide-react';
+import { Award, ArrowLeft, CalendarDays } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { AnimatedTitle } from '@/components/animations/animated-title';
 import { Card } from '@/components/ui/card';
 import { useTranslation } from '@/hooks/use-translation';
 
-export function Certificates({ limit }: { limit?: number }) {
+export function Certificates({ limit, showBackLink = false }: { limit?: number; showBackLink?: boolean }) {
   const { t } = useTranslation();
   const certificates = [
     {
@@ -58,6 +58,15 @@ export function Certificates({ limit }: { limit?: number }) {
   return (
     <section id="certificates" className="relative py-20">
       <div className="container mx-auto px-4">
+        {showBackLink && (
+          <Link
+            href="/#certificates"
+            className="mb-8 inline-flex items-center gap-2 text-sm text-gray-600 transition-colors hover:text-blue-500 dark:text-gray-400"
+          >
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            {t('certificates.backToPortfolio')}
+          </Link>
+        )}
         <header className="mb-12 text-center">
           <AnimatedTitle
             text={t('certificates.title')}
