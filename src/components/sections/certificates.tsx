@@ -24,6 +24,48 @@ export function Certificates() {
       height: 841,
       issuer: 'Cisco Networking Academy',
     },
+    {
+      id: 'etecWebJquery',
+      image: '/images/certificates/etec-web-development-jquery-certificate.jpeg',
+      width: 5699,
+      height: 8044,
+      issuer: 'ETEC Center',
+    },
+    {
+      id: 'etecCpp',
+      image: '/images/certificates/etec-cpp-oop-algorithms-certificate.jpeg',
+      width: 5606,
+      height: 7980,
+      issuer: 'ETEC Center',
+    },
+    {
+      id: 'etecWebVue',
+      image: '/images/certificates/etec-web-development-vue-certificate.jpeg',
+      width: 5335,
+      height: 7607,
+      issuer: 'ETEC Center',
+    },
+    {
+      id: 'etecPython',
+      image: '/images/certificates/etec-python-flask-certificate.jpeg',
+      width: 5328,
+      height: 7791,
+      issuer: 'ETEC Center',
+    },
+    {
+      id: 'antCpp',
+      image: '/images/certificates/ant-c-cpp-certificate.jpeg',
+      width: 3957,
+      height: 2737,
+      issuer: 'ANT Technology Training School',
+    },
+    {
+      id: 'highSchool',
+      image: '/images/certificates/cambodia-high-school-certificate.jpeg',
+      width: 1185,
+      height: 1630,
+      issuer: 'Ministry of Education, Youth and Sport',
+    },
   ];
 
   return (

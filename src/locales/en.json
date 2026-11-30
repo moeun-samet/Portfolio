@@ -92,6 +92,54 @@
       "completed": "Completed 11 August 2025",
       "imageAlt": "CCNA: Introduction to Networks certificate awarded to Samet Moeun",
       "openImage": "Open the full-size CCNA certificate image"
+    },
+    "etecWebJquery": {
+      "title": "Web Development: HTML, CSS, Bootstrap and JavaScript",
+      "issuerDescription": "Completed HTML, CSS, Bootstrap, JavaScript, jQuery and project courses at ETEC Center.",
+      "recipient": "Awarded to Moeun Samet",
+      "completed": "15 March 2025",
+      "imageAlt": "ETEC web development certificate covering HTML, CSS, Bootstrap, JavaScript and jQuery",
+      "openImage": "Open the full-size ETEC web development certificate"
+    },
+    "etecCpp": {
+      "title": "C++ Programming, OOP and Algorithms",
+      "issuerDescription": "Completed Basic and Advanced C++, object-oriented programming, algorithms and project courses at ETEC Center.",
+      "recipient": "Awarded to Moeun Samet",
+      "completed": "15 September 2024",
+      "imageAlt": "ETEC certificate for C++, OOP, algorithms and project courses",
+      "openImage": "Open the full-size ETEC C++ certificate"
+    },
+    "etecWebVue": {
+      "title": "Web Development: HTML, CSS, Bootstrap and Vue.js",
+      "issuerDescription": "Completed HTML, CSS, Bootstrap, JavaScript, Vue.js and project courses at ETEC Center.",
+      "recipient": "Awarded to Moeun Samet",
+      "completed": "15 May 2025",
+      "imageAlt": "ETEC web development certificate covering HTML, CSS, Bootstrap, JavaScript and Vue.js",
+      "openImage": "Open the full-size ETEC Vue.js certificate"
+    },
+    "etecPython": {
+      "title": "Python and Flask Programming",
+      "issuerDescription": "Completed Basic and Advanced Python, Flask and project courses at ETEC Center.",
+      "recipient": "Awarded to Moeun Samet",
+      "completed": "15 December 2024",
+      "imageAlt": "ETEC certificate for Python, Flask and project courses",
+      "openImage": "Open the full-size ETEC Python certificate"
+    },
+    "antCpp": {
+      "title": "C/C++ Programming",
+      "issuerDescription": "Completed the C/C++ course at ANT Technology Training School with Grade A.",
+      "recipient": "Awarded to Moeun Samet",
+      "completed": "6 May – 19 July 2024 · Grade A",
+      "imageAlt": "ANT Technology Training School C/C++ certificate with Grade A",
+      "openImage": "Open the full-size ANT C/C++ certificate"
+    },
+    "highSchool": {
+      "title": "High School Graduation Certificate",
+      "issuerDescription": "Cambodian national high school examination certificate.",
+      "recipient": "Awarded to Moeun Samet",
+      "completed": "2023",
+      "imageAlt": "Cambodian high school graduation examination certificate",
+      "openImage": "Open the full-size high school certificate"
     }
   },
   "education": {

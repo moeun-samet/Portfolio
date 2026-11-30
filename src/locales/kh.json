@@ -92,6 +92,54 @@
       "completed": "បញ្ចប់នៅថ្ងៃទី ១១ ខែសីហា ឆ្នាំ ២០២៥",
       "imageAlt": "វិញ្ញាបនបត្រ CCNA: Introduction to Networks ប្រគល់ជូន Samet Moeun",
       "openImage": "បើករូបវិញ្ញាបនបត្រ CCNA ទំហំដើម"
+    },
+    "etecWebJquery": {
+      "title": "ការអភិវឌ្ឍន៍វេប៖ HTML, CSS, Bootstrap និង JavaScript",
+      "issuerDescription": "បានបញ្ចប់វគ្គ HTML, CSS, Bootstrap, JavaScript, jQuery និងគម្រោងនៅ ETEC Center។",
+      "recipient": "ប្រគល់ជូន Moeun Samet",
+      "completed": "១៥ មីនា ២០២៥",
+      "imageAlt": "វិញ្ញាបនបត្រអភិវឌ្ឍន៍វេបពី ETEC លើ HTML, CSS, Bootstrap, JavaScript និង jQuery",
+      "openImage": "បើករូបវិញ្ញាបនបត្រអភិវឌ្ឍន៍វេប ETEC ទំហំដើម"
+    },
+    "etecCpp": {
+      "title": "កម្មវិធី C++, OOP និង Algorithms",
+      "issuerDescription": "បានបញ្ចប់វគ្គ Basic និង Advanced C++, OOP, Algorithms និងគម្រោងនៅ ETEC Center។",
+      "recipient": "ប្រគល់ជូន Moeun Samet",
+      "completed": "១៥ កញ្ញា ២០២៤",
+      "imageAlt": "វិញ្ញាបនបត្រ ETEC សម្រាប់ C++, OOP, Algorithms និងគម្រោង",
+      "openImage": "បើករូបវិញ្ញាបនបត្រ C++ ETEC ទំហំដើម"
+    },
+    "etecWebVue": {
+      "title": "ការអភិវឌ្ឍន៍វេប៖ HTML, CSS, Bootstrap និង Vue.js",
+      "issuerDescription": "បានបញ្ចប់វគ្គ HTML, CSS, Bootstrap, JavaScript, Vue.js និងគម្រោងនៅ ETEC Center។",
+      "recipient": "ប្រគល់ជូន Moeun Samet",
+      "completed": "១៥ ឧសភា ២០២៥",
+      "imageAlt": "វិញ្ញាបនបត្រអភិវឌ្ឍន៍វេបពី ETEC លើ HTML, CSS, Bootstrap, JavaScript និង Vue.js",
+      "openImage": "បើករូបវិញ្ញាបនបត្រ Vue.js ETEC ទំហំដើម"
+    },
+    "etecPython": {
+      "title": "កម្មវិធី Python និង Flask",
+      "issuerDescription": "បានបញ្ចប់វគ្គ Basic និង Advanced Python, Flask និងគម្រោងនៅ ETEC Center។",
+      "recipient": "ប្រគល់ជូន Moeun Samet",
+      "completed": "១៥ ធ្នូ ២០២៤",
+      "imageAlt": "វិញ្ញាបនបត្រ ETEC សម្រាប់ Python, Flask និងគម្រោង",
+      "openImage": "បើករូបវិញ្ញាបនបត្រ Python ETEC ទំហំដើម"
+    },
+    "antCpp": {
+      "title": "កម្មវិធី C/C++",
+      "issuerDescription": "បានបញ្ចប់វគ្គ C/C++ នៅសាលាបណ្តុះបណ្តាលបច្ចេកវិទ្យា ANT ដោយទទួលបាននិទ្ទេស A។",
+      "recipient": "ប្រគល់ជូន Moeun Samet",
+      "completed": "៦ ឧសភា ដល់ ១៩ កក្កដា ២០២៤ · និទ្ទេស A",
+      "imageAlt": "វិញ្ញាបនបត្រ C/C++ ពីសាលាបណ្តុះបណ្តាលបច្ចេកវិទ្យា ANT និទ្ទេស A",
+      "openImage": "បើករូបវិញ្ញាបនបត្រ C/C++ ANT ទំហំដើម"
+    },
+    "highSchool": {
+      "title": "វិញ្ញាបនបត្របញ្ចប់ការសិក្សាមធ្យមសិក្សាទុតិយភូមិ",
+      "issuerDescription": "វិញ្ញាបនបត្រប្រឡងសញ្ញាបត្រមធ្យមសិក្សាទុតិយភូមិថ្នាក់ជាតិនៃប្រទេសកម្ពុជា។",
+      "recipient": "ប្រគល់ជូន Moeun Samet",
+      "completed": "ឆ្នាំ ២០២៣",
+      "imageAlt": "វិញ្ញាបនបត្រប្រឡងបញ្ចប់មធ្យមសិក្សាទុតិយភូមិរបស់កម្ពុជា",
+      "openImage": "បើករូបវិញ្ញាបនបត្រមធ្យមសិក្សាទុតិយភូមិទំហំដើម"
     }
   },
   "education": {
