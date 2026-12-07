@@ -28,7 +28,7 @@ function TelegramSvg({ className }: { className?: string }) {
 }
 
 const socialLinks = [
-  { icon: GithubSvg, href: 'https://github.com/samet168', label: 'GitHub' },
+  { icon: GithubSvg, href: 'https://github.com/moeun-samet', label: 'GitHub' },
   { icon: LinkedinSvg, href: 'https://www.linkedin.com/feed/', label: 'LinkedIn' },
   { icon: FacebookSvg, href: 'https://web.facebook.com/samet.moeunsamet/', label: 'Facebook' },
   { icon: TelegramSvg, href: 'https://t.me/sametmoeun', label: 'Telegram' },
